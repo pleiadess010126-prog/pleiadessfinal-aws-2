@@ -190,7 +190,7 @@ Pleiadess/
 
 ### Backend `.env`
 ```env
-DATABASE_URL=postgresql://postgres:password@localhost:5432/pleidess_db
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD_HERE@localhost:5432/pleidess_db
 SECRET_KEY=your-super-secret-key-change-in-production
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=10080
