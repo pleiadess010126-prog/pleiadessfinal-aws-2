@@ -100,10 +100,10 @@ DATABASE_URL_LOCAL=sqlite:///./pleidess.db
 ENVIRONMENT=production
 DB_HOST=pleiadess-db.c8xo2o88a9ic.us-east-1.rds.amazonaws.com
 DB_USER=postgres
-DB_PASSWORD=SecurePassword123!
+DB_PASSWORD=YOUR_SECURE_PASSWORD
 DB_NAME=pleiadess
 DB_PORT=5432
-DATABASE_URL_PRODUCTION=postgresql://postgres:SecurePassword123!@pleiadess-db.c8xo2o88a9ic.us-east-1.rds.amazonaws.com:5432/pleiadess
+DATABASE_URL_PRODUCTION=postgresql://postgres:YOUR_SECURE_PASSWORD@pleiadess-db.c8xo2o88a9ic.us-east-1.rds.amazonaws.com:5432/pleiadess
 ```
 
 ## Security Notes

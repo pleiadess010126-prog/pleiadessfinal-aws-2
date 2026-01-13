@@ -90,7 +90,7 @@ curl -X POST http://localhost:8000/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "email": "test@example.com",
-    "password": "Test@12345",
+    "password": "YourSecurePassword123!",
     "full_name": "Test User",
     "role": "influencer",
     "preferred_language": "en"
