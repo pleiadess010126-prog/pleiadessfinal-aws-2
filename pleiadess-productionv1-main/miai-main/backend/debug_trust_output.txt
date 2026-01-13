@@ -1,0 +1,3 @@
+﻿User: deepak@gmail.com
+Created at: 2025-12-24 17:23:36
+Score data: {'trust_score': 65, 'trust_level': 'medium', 'factors': [{'factor': 'phone_verified', 'points': 15}], 'recommendations': ['Verify your email address (+15 points)', 'Complete KYC verification (+25 points)', 'Enable two-factor authentication (+10 points)']}

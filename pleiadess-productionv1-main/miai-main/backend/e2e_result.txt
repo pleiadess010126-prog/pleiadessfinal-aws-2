@@ -1,0 +1,46 @@
+﻿python : Traceback (most 
+recent call last):
+At line:1 char:32
++ & .\venv\Scripts\Activate.
+ps1; python 
+test_e2e_flow.py 2>&1 | 
+Out-Fil ...
++                           
+     
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (Trace  
+  back (most recent call    
+ last)::String) [], Remo    
+teException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+  File "C:\Users\priya\.gemi
+ni\antigravity\scratch\Miai\
+backend\test_e2e_flow.py", 
+line 155, in <module>
+    run_test()
+  File "C:\Users\priya\.gemi
+ni\antigravity\scratch\Miai\
+backend\test_e2e_flow.py", 
+line 25, in run_test
+    print("\U0001f680 
+Starting End-to-End 
+Campaign Flow Test\n")
+  File "C:\Users\priya\AppDa
+ta\Local\Programs\Python\Pyt
+hon311\Lib\encodings\cp1252.
+py", line 19, in encode
+    return codecs.charmap_en
+code(input,self.errors,encod
+ing_table)[0]
+           ^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^
+UnicodeEncodeError: 
+'charmap' codec can't 
+encode character 
+'\U0001f680' in position 0: 
+character maps to 
+<undefined>

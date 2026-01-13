@@ -1,0 +1,21 @@
+﻿============================================================
+TESTING RISK MITIGATION FEATURES
+============================================================
+
+[1] Testing Escrow Calculation
+------------------------------
+OK: Agreed Amount: 10000.0
+OK: Platform Fee (15.0%): 1500.0
+OK: Influencer Gets: 8500.0
+
+[2] Testing Trust Score
+------------------------------
+FAIL: Trust score - 500
+
+[3] Testing Dispute Creation
+------------------------------
+INFO: Dispute endpoint response: 403 - You must be part of this campaign to raise a dispute
+
+============================================================
+SUMMARY: RISK MITIGATION ENDPOINTS ARE ALIVE!
+============================================================

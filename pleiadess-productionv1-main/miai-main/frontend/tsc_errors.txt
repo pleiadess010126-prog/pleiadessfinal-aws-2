@@ -1,0 +1,13 @@
+﻿src/components/FileUpload.tsx(1,28): error TS1484: 'DragEvent' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/components/FileUpload.tsx(1,39): error TS1484: 'ChangeEvent' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/pages/InfluencerSearch.tsx(3,1): error TS6133: 'toast' is declared but its value is never read.
+src/pages/TwoFactorAuth.tsx(49,32): error TS2339: Property 'data' does not exist on type 'TwoFactorSetupResponse'.
+src/pages/TwoFactorAuth.tsx(50,32): error TS2339: Property 'data' does not exist on type 'TwoFactorSetupResponse'.
+src/services/campaignService.ts(5,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/services/campaignService.ts(14,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/services/campaignService.ts(25,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/services/kycService.ts(5,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/services/kycService.ts(14,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/services/kycService.ts(21,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/types/index.ts(3,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+src/types/index.ts(9,13): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.

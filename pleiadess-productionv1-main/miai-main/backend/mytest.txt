@@ -1,0 +1,6 @@
+Testing POST invite for campaign 1, influencer 1...
+Status Code: 200
+Response: {"message":"Already invited","status":"invited"}
+Headers:
+  access-control-allow-credentials: true
+  access-control-allow-origin: http://localhost:5173
