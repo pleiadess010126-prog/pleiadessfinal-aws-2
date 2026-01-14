@@ -153,8 +153,8 @@ class CampaignContent(Base):
     
     # Content Details
     content_type = Column(String(50))  # image, video, text, link
-    file_url = Column(String)
-    file_name = Column(String)
+    file_url = Column(String(500))
+    file_name = Column(String(255))
     caption = Column(Text)
     hashtags = Column(Text)
     
@@ -178,8 +178,8 @@ class PostingProof(Base):
     
     # Proof Details
     platform = Column(String(50))  # Where it was posted
-    post_url = Column(String, nullable=False)  # Link to actual post
-    screenshot_url = Column(String)  # Screenshot of post
+    post_url = Column(String(500), nullable=False)  # Link to actual post
+    screenshot_url = Column(String(500))  # Screenshot of post
     
     # Content
     caption = Column(Text)

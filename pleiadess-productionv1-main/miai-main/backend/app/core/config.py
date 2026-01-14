@@ -1,5 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List, Optional
+from urllib.parse import quote_plus
 
 
 class Settings(BaseSettings):
@@ -21,51 +22,20 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
     ]
     
-    # Database Configuration
-    # Environment selector: 'local' or 'production'
-    ENVIRONMENT: str = "local"
-    
-    # Local Database (MySQL)
+    # MySQL Database Configuration (ONLY)
     MYSQL_HOST: str = "localhost"
     MYSQL_USER: str = "root"
     MYSQL_PASSWORD: str = ""
     MYSQL_DATABASE: str = "pleiadess"
     MYSQL_PORT: int = 3306
-    DATABASE_URL_LOCAL: Optional[str] = None
     
-    # Production Database (AWS RDS PostgreSQL)
-    DB_HOST: str = ""
-    DB_USER: str = "postgres"
-    DB_PASSWORD: str = ""
-    DB_NAME: str = "pleiadess"
-    DB_PORT: int = 5432
-    DATABASE_URL_PRODUCTION: Optional[str] = None
-    
-    # Active DATABASE_URL - auto-selected based on ENVIRONMENT
+    # Construct MySQL DATABASE_URL
     @property
     def DATABASE_URL(self) -> str:
-        """
-        Dynamically select database URL based on ENVIRONMENT.
-        - 'local': Uses MySQL (auto-constructed from MYSQL_* vars)
-        - 'production': Uses PostgreSQL (auto-constructed from DB_* vars)
-        """
-        if self.ENVIRONMENT.lower() in ["production", "aws", "prod"]:
-            return self._get_production_database_url()
-        return self._get_local_database_url()
-    
-    def _get_local_database_url(self) -> str:
-        """Construct local MySQL database URL from components"""
-        if self.DATABASE_URL_LOCAL:
-            return self.DATABASE_URL_LOCAL
-        # Construct MySQL URL from individual components
-        return f"mysql+pymysql://{self.MYSQL_USER}:{self.MYSQL_PASSWORD}@{self.MYSQL_HOST}:{self.MYSQL_PORT}/{self.MYSQL_DATABASE}"
-    
-    def _get_production_database_url(self) -> str:
-        """Construct production PostgreSQL database URL from components"""
-        if self.DATABASE_URL_PRODUCTION:
-            return self.DATABASE_URL_PRODUCTION
-        # Construct PostgreSQL URL from individual components
-        return f"postgresql+psycopg://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        """MySQL database connection URL with properly encoded password"""
+        # URL-encode the password to handle special characters like @
+        encoded_password = quote_plus(self.MYSQL_PASSWORD)
+        return f"mysql+pymysql://{self.MYSQL_USER}:{encoded_password}@{self.MYSQL_HOST}:{self.MYSQL_PORT}/{self.MYSQL_DATABASE}"
     
     # Redis
     REDIS_URL: str = "redis://localhost:6379/0"

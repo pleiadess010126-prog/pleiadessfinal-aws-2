@@ -21,34 +21,34 @@ class User(Base):
     __tablename__ = "users"
     
     id = Column(Integer, primary_key=True, index=True)
-    email = Column(String, unique=True, index=True, nullable=False)
-    hashed_password = Column(String, nullable=False)
-    full_name = Column(String, nullable=False)
-    phone = Column(String)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    hashed_password = Column(String(255), nullable=False)
+    full_name = Column(String(255), nullable=False)
+    phone = Column(String(20))
     # role = Column(Enum(UserRole), nullable=False)
-    role = Column(String, nullable=False)
+    role = Column(String(50), nullable=False)
     
     # Verification
     is_active = Column(Boolean, default=True)
     is_verified = Column(Boolean, default=False)
     # verification_status = Column(Enum(VerificationStatus), default=VerificationStatus.PENDING)
-    verification_status = Column(String, default="pending")
-    kyc_document_url = Column(String)
-    business_license_url = Column(String)
-    gst_number = Column(String)
+    verification_status = Column(String(50), default="pending")
+    kyc_document_url = Column(String(500))
+    business_license_url = Column(String(500))
+    gst_number = Column(String(50))
     
     # Preferences
-    preferred_language = Column(String, default="en")
-    theme = Column(String, default="light")  # light or dark
+    preferred_language = Column(String(10), default="en")
+    theme = Column(String(20), default="light")  # light or dark
     
     # 2FA
     two_fa_enabled = Column(Boolean, default=False)
-    two_fa_secret = Column(String, nullable=True)
-    two_fa_secret_temp = Column(String, nullable=True)  # Temporary storage during setup
+    two_fa_secret = Column(String(100), nullable=True)
+    two_fa_secret_temp = Column(String(100), nullable=True)  # Temporary storage during setup
     
     # OAuth / Social Login
-    oauth_provider = Column(String, nullable=True)  # google, facebook, twitter, linkedin
-    oauth_provider_id = Column(String, nullable=True)  # Provider's user ID
+    oauth_provider = Column(String(50), nullable=True)  # google, facebook, twitter, linkedin
+    oauth_provider_id = Column(String(255), nullable=True)  # Provider's user ID
     
     # Timestamps
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -69,27 +69,27 @@ class InfluencerProfile(Base):
     
     # Profile Details
     bio = Column(Text)
-    specialization = Column(String)  # Fashion, Tech, Lifestyle, etc.
+    specialization = Column(String(100))  # Fashion, Tech, Lifestyle, etc.
     niches = Column(JSON)  # Array of niches
-    portfolio_url = Column(String)
+    portfolio_url = Column(String(500))
     
     # Location
-    city = Column(String)
-    state = Column(String)
-    country = Column(String, default="India")
+    city = Column(String(100))
+    state = Column(String(100))
+    country = Column(String(100), default="India")
     
     # Social Media Stats
-    instagram_handle = Column(String)
+    instagram_handle = Column(String(100))
     instagram_followers = Column(Integer, default=0)
     instagram_engagement_rate = Column(Float, default=0.0)
     instagram_verified = Column(Boolean, default=False)
     
-    youtube_handle = Column(String)
+    youtube_handle = Column(String(100))
     youtube_subscribers = Column(Integer, default=0)
     youtube_engagement_rate = Column(Float, default=0.0)
     youtube_verified = Column(Boolean, default=False)
     
-    tiktok_handle = Column(String)
+    tiktok_handle = Column(String(100))
     tiktok_followers = Column(Integer, default=0)
     tiktok_engagement_rate = Column(Float, default=0.0)
     tiktok_verified = Column(Boolean, default=False)
@@ -131,10 +131,10 @@ class AdviserProfile(Base):
     user_id = Column(Integer, ForeignKey("users.id"), unique=True)
     
     # Business Details
-    company_name = Column(String)
-    industry = Column(String)
-    website = Column(String)
-    company_size = Column(String)
+    company_name = Column(String(255))
+    industry = Column(String(100))
+    website = Column(String(500))
+    company_size = Column(String(50))
     
     # Ratings
     average_rating = Column(Float, default=0.0)
